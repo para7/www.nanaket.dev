@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.astro/
+
+# environment files
+.env
+.env.*
+
+# misc
+.DS_Store
+*.log
+pnpm-lock.yaml
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
