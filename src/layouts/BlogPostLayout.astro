@@ -1,0 +1,155 @@
+---
+import Layout from './Layout.astro';
+import { formatDate } from '../utils/formatDate';
+
+interface Props {
+	title: string;
+	description: string;
+	pubDate: Date;
+	updatedDate?: Date;
+	tags?: string[];
+	category?: string;
+}
+
+const { title, description, pubDate, updatedDate, tags = [], category } = Astro.props;
+---
+
+<Layout title={`${title} - nanaket`} description={description}>
+	<article class="blog-post">
+		<header class="post-header">
+			<h1 class="post-title">{title}</h1>
+			<div class="post-meta">
+				<time class="post-date" datetime={pubDate.toISOString()}>
+					公開: {formatDate(pubDate)}
+				</time>
+				{
+					updatedDate && (
+						<time class="post-date" datetime={updatedDate.toISOString()}>
+							更新: {formatDate(updatedDate)}
+						</time>
+					)
+				}
+				{category && <span class="post-category">{category}</span>}
+			</div>
+			{
+				tags.length > 0 && (
+					<ul class="post-tags">
+						{tags.map((tag) => (
+							<li class="tag-item">
+								<a href={`/blog/tag/${tag}`} class="tag-link">
+									{tag}
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+		<div class="post-content">
+			<slot />
+		</div>
+	</article>
+</Layout>
+
+<style>
+	.blog-post {
+		max-width: 720px;
+	}
+
+	.post-header {
+		margin-bottom: var(--spacing-2xl);
+		padding-bottom: var(--spacing-xl);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.post-title {
+		font-size: var(--font-size-2xl);
+		margin-bottom: var(--spacing-md);
+		line-height: 1.2;
+	}
+
+	.post-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-md);
+		margin-bottom: var(--spacing-md);
+		font-size: var(--font-size-sm);
+		color: var(--color-text-muted);
+	}
+
+	.post-date {
+		display: inline-block;
+	}
+
+	.post-category {
+		padding: var(--spacing-xs) var(--spacing-sm);
+		background-color: var(--color-bg-elevated);
+		border-radius: var(--radius-sm);
+	}
+
+	.post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-xs);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.tag-item {
+		margin: 0;
+	}
+
+	.tag-link {
+		display: inline-block;
+		padding: var(--spacing-xs) var(--spacing-sm);
+		background-color: var(--color-bg-elevated);
+		color: var(--color-text-secondary);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		text-decoration: none;
+		font-size: var(--font-size-sm);
+		transition: all var(--transition-fast);
+	}
+
+	.tag-link:hover {
+		border-color: var(--color-accent-primary);
+		color: var(--color-accent-hover);
+	}
+
+	.post-content {
+		line-height: 1.8;
+	}
+
+	.post-content :global(h2) {
+		margin-top: var(--spacing-2xl);
+		margin-bottom: var(--spacing-lg);
+		font-size: var(--font-size-xl);
+	}
+
+	.post-content :global(h3) {
+		margin-top: var(--spacing-xl);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.post-content :global(p) {
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.post-content :global(ul),
+	.post-content :global(ol) {
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.post-content :global(pre) {
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.post-content :global(blockquote) {
+		margin: var(--spacing-lg) 0;
+		padding-left: var(--spacing-lg);
+		border-left: 3px solid var(--color-accent-primary);
+		color: var(--color-text-secondary);
+		font-style: italic;
+	}
+</style>

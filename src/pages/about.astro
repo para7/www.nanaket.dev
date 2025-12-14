@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About - nanaket" description="nanaketについて">
+	<article class="about">
+		<h1>About</h1>
+		<section>
+			<h2>プロフィール</h2>
+			<p>
+				ソフトウェアエンジニアとして、Web開発を中心に活動しています。
+				このサイトでは、技術的な学びや日々の開発経験を共有していきます。
+			</p>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.about {
+		max-width: 720px;
+	}
+
+	h1 {
+		margin-bottom: var(--spacing-xl);
+	}
+
+	section {
+		margin-bottom: var(--spacing-xl);
+	}
+
+	h2 {
+		color: var(--color-text-primary);
+		border-bottom: 1px solid var(--color-border);
+		padding-bottom: var(--spacing-sm);
+	}
+</style>
