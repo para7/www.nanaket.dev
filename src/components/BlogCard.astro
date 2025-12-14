@@ -15,20 +15,21 @@ const { title, description, pubDate, slug, tags = [] } = Astro.props;
 <article class="blog-card">
 	<a href={`/blog/${slug}`} class="card-link">
 		<div class="card-content">
-			<time class="card-date" datetime={pubDate.toISOString()}>
-				{formatDateShort(pubDate)}
-			</time>
-			<h2 class="card-title">{title}</h2>
-			<p class="card-description">{description}</p>
-			{
-				tags.length > 0 && (
+			<div class="line">
+				<time class="card-date" datetime={pubDate.toISOString()}>
+					{formatDateShort(pubDate)}
+				</time>
+				<h2 class="card-title">{title}</h2>
+			</div>
+			<!-- {
+				(
 					<ul class="card-tags">
 						{tags.map((tag) => (
 							<li class="tag-item">{tag}</li>
 						))}
 					</ul>
 				)
-			}
+			} -->
 		</div>
 	</a>
 </article>
@@ -53,6 +54,12 @@ const { title, description, pubDate, slug, tags = [] } = Astro.props;
 		text-decoration: none;
 	}
 
+	.line {
+		display: flex;
+		flex-direction: row;
+		gap: var(--spacing-sm);
+	}
+
 	.card-content {
 		padding: var(--spacing-lg);
 	}
@@ -60,7 +67,7 @@ const { title, description, pubDate, slug, tags = [] } = Astro.props;
 	.card-date {
 		display: inline-block;
 		font-size: var(--font-size-sm);
-		color: var(--color-text-muted);
+		color: var(--color-text-secondary);
 		margin-bottom: var(--spacing-sm);
 	}
 
