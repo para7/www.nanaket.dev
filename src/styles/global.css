@@ -55,7 +55,7 @@ h3 {
 
 p {
 	margin-bottom: var(--spacing-md);
-	color: var(--color-text-secondary);
+	/* color: var(--color-text-secondary); */
 }
 
 a {
