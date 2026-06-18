@@ -6,9 +6,10 @@ import Navigation from '../components/Navigation.astro';
 interface Props {
 	title: string;
 	description?: string;
+	wideContainer?: boolean;
 }
 
-const { title, description = 'Portfolio and blog by nanaket' } = Astro.props;
+const { title, description = 'Portfolio and blog by nanaket', wideContainer = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +25,7 @@ const { title, description = 'Portfolio and blog by nanaket' } = Astro.props;
 	</head>
 	<body>
 		<Navigation />
-		<main class="container">
+		<main class:list={['container', { 'container--wide': wideContainer }]}>
 			<slot />
 		</main>
 	</body>
@@ -35,5 +36,11 @@ const { title, description = 'Portfolio and blog by nanaket' } = Astro.props;
 		padding-top: var(--spacing-xl);
 		padding-bottom: var(--spacing-2xl);
 		min-height: calc(100vh - 80px);
+	}
+
+	@media (min-width: 1100px) {
+		.container--wide {
+			max-width: 1020px;
+		}
 	}
 </style>

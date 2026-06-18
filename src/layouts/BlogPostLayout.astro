@@ -2,6 +2,12 @@
 import Layout from './Layout.astro';
 import { formatDate } from '../utils/formatDate';
 
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
 interface Props {
 	title: string;
 	description: string;
@@ -9,51 +15,197 @@ interface Props {
 	updatedDate?: Date;
 	tags?: string[];
 	category?: string;
+	headings?: Heading[];
 }
 
-const { title, description, pubDate, updatedDate, tags = [], category } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [], headings = [] } = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Layout title={`${title} - nanaket`} description={description}>
-	<article class="blog-post">
-		<header class="post-header">
-			<h1 class="post-title">{title}</h1>
-			<div class="post-meta">
-				<time class="post-date" datetime={pubDate.toISOString()}>
-					公開: {formatDate(pubDate)}
-				</time>
+<Layout
+	title={`${title} - nanaket`}
+	description={description}
+	wideContainer={tocHeadings.length > 0}
+>
+	<div class="blog-post-wrapper">
+		<article class="blog-post">
+			<header class="post-header">
+				<h1 class="post-title">{title}</h1>
+				<div class="post-meta">
+					<time class="post-date" datetime={pubDate.toISOString()}>
+						公開: {formatDate(pubDate)}
+					</time>
+					{
+						updatedDate && (
+							<time class="post-date" datetime={updatedDate.toISOString()}>
+								更新: {formatDate(updatedDate)}
+							</time>
+						)
+					}
+				</div>
 				{
-					updatedDate && (
-						<time class="post-date" datetime={updatedDate.toISOString()}>
-							更新: {formatDate(updatedDate)}
-						</time>
+					tags.length > 0 && (
+						<ul class="post-tags">
+							{tags.map((tag) => (
+								<li class="tag-item">
+									<a href={`/blog/tag/${tag}`} class="tag-link">
+										{tag}
+									</a>
+								</li>
+							))}
+						</ul>
 					)
 				}
-				<!-- {category && <span class="post-category">{category}</span>} -->
+			</header>
+			<div class="post-content">
+				<slot />
 			</div>
-			{
-				tags.length > 0 && (
-					<ul class="post-tags">
-						{tags.map((tag) => (
-							<li class="tag-item">
-								<a href={`/blog/tag/${tag}`} class="tag-link">
-									{tag}
-								</a>
-							</li>
-						))}
-					</ul>
-				)
-			}
-		</header>
-		<div class="post-content">
-			<slot />
-		</div>
-	</article>
+		</article>
+
+		{
+			tocHeadings.length > 0 && (
+				<aside class="toc-sidebar">
+					<nav class="toc-nav" aria-label="目次">
+						<h2 class="toc-title">目次</h2>
+						<ul class="toc-list">
+							{tocHeadings.map((heading) => (
+								<li class:list={['toc-item', { 'toc-item--h3': heading.depth === 3 }]}>
+									<a href={`#${heading.slug}`} class="toc-link">
+										{heading.text}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				</aside>
+			)
+		}
+	</div>
 </Layout>
 
+<script>
+	function initTocScrollSpy() {
+		const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc-link');
+		if (tocLinks.length === 0) return;
+
+		const headingElements = Array.from(tocLinks)
+			.map((link) => {
+				const id = link.getAttribute('href')?.slice(1);
+				return id ? document.getElementById(id) : null;
+			})
+			.filter((el): el is HTMLElement => el !== null);
+
+		if (headingElements.length === 0) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						tocLinks.forEach((link) => link.classList.remove('is-active'));
+						const activeLink = document.querySelector(`.toc-link[href="#${entry.target.id}"]`);
+						activeLink?.classList.add('is-active');
+					}
+				}
+			},
+			{ rootMargin: '-80px 0px -60% 0px', threshold: 0 }
+		);
+
+		headingElements.forEach((el) => observer.observe(el));
+
+		tocLinks.forEach((link) => {
+			link.addEventListener('click', (e) => {
+				e.preventDefault();
+				const id = link.getAttribute('href')?.slice(1);
+				if (!id) return;
+				const target = document.getElementById(id);
+				if (!target) return;
+				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				history.replaceState(null, '', `#${id}`);
+			});
+		});
+	}
+
+	initTocScrollSpy();
+</script>
+
 <style>
+	.blog-post-wrapper {
+		display: flex;
+		gap: var(--spacing-2xl);
+		align-items: stretch;
+	}
+
 	.blog-post {
+		flex: 1;
 		max-width: 720px;
+		min-width: 0;
+	}
+
+	.toc-sidebar {
+		display: none;
+		width: 220px;
+		flex-shrink: 0;
+	}
+
+	@media (min-width: 1100px) {
+		.toc-sidebar {
+			display: block;
+		}
+	}
+
+	.toc-nav {
+		position: sticky;
+		top: 100px;
+		max-height: calc(100vh - 140px);
+		overflow-y: auto;
+	}
+
+	.toc-title {
+		font-size: var(--font-size-sm);
+		color: var(--color-text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		margin-bottom: var(--spacing-md);
+		padding-bottom: var(--spacing-sm);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.toc-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.toc-item {
+		margin: 0;
+	}
+
+	.toc-item--h3 {
+		padding-left: var(--spacing-md);
+	}
+
+	.toc-link {
+		display: block;
+		padding: var(--spacing-xs) 0;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		border-left: 2px solid transparent;
+		padding-left: var(--spacing-sm);
+		transition:
+			color var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.toc-link:hover {
+		color: var(--color-text-secondary);
+	}
+
+	.toc-link:global(.is-active) {
+		color: var(--color-accent-primary);
+		border-left-color: var(--color-accent-primary);
 	}
 
 	.post-header {
@@ -79,12 +231,6 @@ const { title, description, pubDate, updatedDate, tags = [], category } = Astro.
 
 	.post-date {
 		display: inline-block;
-	}
-
-	.post-category {
-		padding: var(--spacing-xs) var(--spacing-sm);
-		background-color: var(--color-bg-elevated);
-		border-radius: var(--radius-sm);
 	}
 
 	.post-tags {
@@ -119,6 +265,11 @@ const { title, description, pubDate, updatedDate, tags = [], category } = Astro.
 
 	.post-content {
 		line-height: 1.8;
+	}
+
+	.post-content :global(h2),
+	.post-content :global(h3) {
+		scroll-margin-top: 80px;
 	}
 
 	.post-content :global(h2) {

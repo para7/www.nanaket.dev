@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/**/*.astro"
+  - 'src/**/*.astro'
 ---
 
 # Astro コンポーネント規約
@@ -22,9 +22,8 @@ const { prop } = Astro.props;
 ---
 
 <!-- テンプレート -->
-
 <style>
-  /* スコープドスタイル */
+	/* スコープドスタイル */
 </style>
 ```
 

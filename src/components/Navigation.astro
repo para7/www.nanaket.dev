@@ -21,7 +21,10 @@ function isActive(href: string, currentPath: string): boolean {
 			{
 				navItems.map((item) => (
 					<li class="nav-item">
-						<a href={item.href} class:list={['nav-link', { active: isActive(item.href, currentPath) }]}>
+						<a
+							href={item.href}
+							class:list={['nav-link', { active: isActive(item.href, currentPath) }]}
+						>
 							{item.name}
 						</a>
 					</li>

@@ -9,7 +9,7 @@ interface Props {
 	tags?: string[];
 }
 
-const { title, description, pubDate, slug, tags = [] } = Astro.props;
+const { title, pubDate, slug } = Astro.props;
 ---
 
 <article class="blog-card">

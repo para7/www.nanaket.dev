@@ -4,15 +4,15 @@
 
 ## 技術スタック
 
-| レイヤー | 技術 |
-|----------|------|
-| フレームワーク | Astro 5 |
-| デプロイ先 | Cloudflare Workers (`@astrojs/cloudflare`) |
-| パッケージ管理 | pnpm (mise でバージョン固定: Node 24, pnpm 10) |
-| CSS | バニラ CSS (カスタムプロパティによるテーマ管理) |
-| コンテンツ | Astro Content Collections (Markdown) |
-| フォーマッタ | Prettier (`prettier-plugin-astro`) |
-| TypeScript | strict モード (`astro/tsconfigs/strict`) |
+| レイヤー       | 技術                                            |
+| -------------- | ----------------------------------------------- |
+| フレームワーク | Astro 5                                         |
+| デプロイ先     | Cloudflare Workers (`@astrojs/cloudflare`)      |
+| パッケージ管理 | pnpm (mise でバージョン固定: Node 24, pnpm 10)  |
+| CSS            | バニラ CSS (カスタムプロパティによるテーマ管理) |
+| コンテンツ     | Astro Content Collections (Markdown)            |
+| フォーマッタ   | Prettier (`prettier-plugin-astro`)              |
+| TypeScript     | strict モード (`astro/tsconfigs/strict`)        |
 
 ## よく使うコマンド
 
@@ -20,9 +20,7 @@
 pnpm dev          # 開発サーバー起動 (localhost:4321)
 pnpm build        # プロダクションビルド
 pnpm preview      # Cloudflare Workers ローカルプレビュー
-pnpm deploy       # Cloudflare にデプロイ
-pnpm format       # Prettier でフォーマット
-pnpm format:check # フォーマットチェック
+pnpm fullcheck    # 実装の検証
 ```
 
 ## ディレクトリ構成
@@ -44,7 +42,7 @@ src/
 
 - ブログ記事のファイル名: `YYYYMMDD-slug.md`
 - 記事の言語: 日本語
-- frontmatter 必須フィールド: `title`, `pubDate`
+- frontmatter 必須フィールド: `title`, `description`, `pubDate`
 - ドラフト記事は `draft: true` で非公開にする
 
 ## 方針
@@ -54,3 +52,7 @@ src/
 - デザインはミニマルなダークテーマを維持する
 - コミットメッセージは日本語・自由形式で書く
 - デプロイは手動 (`pnpm deploy`)
+
+## 作業ガイド
+
+- コード編集後は `pnpm fullcheck` を実行してコードの品質を確認すること

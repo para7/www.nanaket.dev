@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/content/blog/**/*.md"
+  - 'src/content/blog/**/*.md'
 ---
 
 # ブログ記事規約
@@ -16,31 +16,33 @@ paths:
 ```yaml
 ---
 title: 記事タイトル
+description: 記事の概要
 pubDate: 2025-12-19
-updatedDate: 2025-12-20    # 任意: 更新日
-tags: [astro, cloudflare]   # 任意: タグ (配列)
-category: tech              # 任意: カテゴリ
-draft: false                # 任意: true で非公開
-image: /path/to/image.png   # 任意: アイキャッチ画像
+updatedDate: 2025-12-20 # 任意: 更新日
+tags: [astro, cloudflare] # 任意: タグ (配列)
+category: tech # 任意: カテゴリ
+draft: false # 任意: true で非公開
+image: /path/to/image.png # 任意: アイキャッチ画像
 ---
 ```
 
 ### 必須フィールド
 
-| フィールド | 型 | 説明 |
-|-----------|-----|------|
-| `title` | string | 記事タイトル |
-| `pubDate` | date | 公開日 (YYYY-MM-DD) |
+| フィールド    | 型     | 説明                          |
+| ------------- | ------ | ----------------------------- |
+| `title`       | string | 記事タイトル                  |
+| `description` | string | 記事の概要 (meta description) |
+| `pubDate`     | date   | 公開日 (YYYY-MM-DD)           |
 
 ### 任意フィールド
 
-| フィールド | 型 | デフォルト | 説明 |
-|-----------|-----|-----------|------|
-| `updatedDate` | date | — | 更新日 |
-| `tags` | string[] | `[]` | タグ |
-| `category` | string | — | カテゴリ |
-| `draft` | boolean | `false` | 下書きフラグ |
-| `image` | string | — | アイキャッチ画像パス |
+| フィールド    | 型       | デフォルト | 説明                 |
+| ------------- | -------- | ---------- | -------------------- |
+| `updatedDate` | date     | —          | 更新日               |
+| `tags`        | string[] | `[]`       | タグ                 |
+| `category`    | string   | —          | カテゴリ             |
+| `draft`       | boolean  | `false`    | 下書きフラグ         |
+| `image`       | string   | —          | アイキャッチ画像パス |
 
 ## 本文
 
